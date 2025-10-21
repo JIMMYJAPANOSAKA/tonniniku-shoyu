@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>新商品企画 | 衝動の豚ニンニク醤油</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Roboto:wght@700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+            color-adjust: exact !important;
+        }
+        
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            background-color: #FDFBF5;
+            color: #383838;
+        }
+        .font-roboto {
+            font-family: 'Roboto', sans-serif;
+        }
+        .font-noto-black {
+            font-family: 'Noto Sans JP', sans-serif;
+            font-weight: 900;
+        }
+        .bg-hero {
+            background-color: #1a1a1a;
+            color: #FDFBF5;
+        }
+        .bg-accent {
+            background-color: #FFD700;
+        }
+        .text-accent {
+            color: #FFD700;
+        }
+        
+        /* ハンバーガーメニューのスタイル */
+        .mobile-menu {
+            display: none;
+        }
+        .mobile-menu.active {
+            display: block;
+        }
+        .hamburger {
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+        }
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background-color: #FDFBF5;
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+        
+        /* カードフリップのスタイル */
+        .card-flip {
+            position: relative;
+            width: 100%;
+            height: 320px;
+            cursor: pointer;
+        }
+        .card-flip .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        .card-flip.is-flipped .card-inner {
+            transform: rotateY(180deg);
+        }
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+        .card-back {
+            transform: rotateY(180deg);
+        }
+        
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .nav-link {
+            transition: color 0.3s;
+            color: #FDFBF5;
+            text-decoration: none;
+        }
+        .nav-link:hover {
+            color: #FFD700;
+        }
+        .section-title {
+            border-bottom: 4px solid #FFD700;
+            display: inline-block;
+            padding-bottom: 8px;
+        }
+        
+        /* モバイルメニューのリンクスタイル */
+        .mobile-menu .nav-link {
+            display: block;
+            padding: 12px 24px;
+            color: #FDFBF5;
+            text-decoration: none;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .mobile-menu .nav-link:hover {
+            background-color: rgba(255, 215, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <header class="bg-hero sticky top-0 z-50 shadow-lg">
+        <nav class="container mx-auto px-4 sm:px-6 py-3">
+            <div class="flex justify-between items-center">
+                <div class="text-lg sm:text-xl md:text-2xl font-noto-black">衝動の豚ニンニク醤油</div>
+                
+                <!-- デスクトップメニュー -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="#concept" class="nav-link">コンセプト</a>
+                    <a href="#market" class="nav-link">市場機会</a>
+                    <a href="#product" class="nav-link">製品紹介</a>
+                    <a href="#strategy" class="nav-link">戦略</a>
+                </div>
+                
+                <!-- ハンバーガーメニューボタン（モバイル） -->
+                <div class="md:hidden hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+            
+            <!-- モバイルメニュー -->
+            <div class="mobile-menu" id="mobileMenu">
+                <a href="#concept" class="nav-link mobile-link">コンセプト</a>
+                <a href="#market" class="nav-link mobile-link">市場機会</a>
+                <a href="#product" class="nav-link mobile-link">製品紹介</a>
+                <a href="#strategy" class="nav-link mobile-link">戦略</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section id="concept" class="bg-hero text-center py-12 sm:py-16 md:py-20 lg:py-32">
+            <div class="container mx-auto px-4 sm:px-6">
+                <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-noto-black leading-tight mb-4">
+                    理性を忘れ、<br class="sm:hidden">衝動のままに<br class="sm:hidden">喰らう一杯。
+                </h1>
+                <p class="text-base sm:text-lg md:text-xl mb-2">次世代型ガッツリ系カップラーメン</p>
+                <p class="text-3xl sm:text-4xl md:text-6xl lg:text-8xl font-noto-black text-accent tracking-wider px-2">
+                    衝動の豚ニンニク醤油
+                </p>
+            </div>
+        </section>
+
+        <section id="market" class="py-12 sm:py-16 md:py-24">
+            <div class="container mx-auto px-4 sm:px-6">
+                <h2 class="text-2xl sm:text-3xl md:text-4xl font-noto-black text-center mb-8 md:mb-12 section-title">
+                    01. 市場機会
+                </h2>
+                <p class="text-center max-w-3xl mx-auto mb-8 md:mb-12 text-base sm:text-lg px-4">
+                    二郎系ラーメンは熱狂的なファンを持つ一大ジャンルとして確立していますが、その本格的な体験を完全に再現したカップ麺は未だ存在しません。この市場のギャップこそが、我々の最大のビジネスチャンスです。
+                </p>
+                <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-6 md:gap-8">
+                    <div class="bg-white p-6 sm:p-8 rounded-lg shadow-md border-t-4 border-yellow-400">
+                        <div class="text-4xl sm:text-5xl mb-4">🏠</div>
+                        <h3 class="text-lg sm:text-xl font-bold mb-2">本格志向のニーズ</h3>
+                        <p class="text-sm sm:text-base">「行列に並ばず、自宅であの味を体験したい」という強い潜在的ニーズが存在します。</p>
+                    </div>
+                    <div class="bg-white p-6 sm:p-8 rounded-lg shadow-md border-t-4 border-yellow-400">
+                        <div class="text-4xl sm:text-5xl mb-4">💪</div>
+                        <h3 class="text-lg sm:text-xl font-bold mb-2">満足感への希求</h3>
+                        <p class="text-sm sm:text-base">ストレス発散やご褒美として、消費者は「ガッツリとした満足感」を求めています。</p>
+                    </div>
+                    <div class="bg-white p-6 sm:p-8 rounded-lg shadow-md border-t-4 border-yellow-400 sm:col-span-2 md:col-span-1">
+                        <div class="text-4xl sm:text-5xl mb-4">📱</div>
+                        <h3 class="text-lg sm:text-xl font-bold mb-2">SNSでの話題性</h3>
+                        <p class="text-sm sm:text-base">「写真映え」や「共有したくなる体験」は、特に若者層にとって重要な購買動機です。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="product" class="py-12 sm:py-16 md:py-24 bg-gray-100">
+            <div class="container mx-auto px-4 sm:px-6">
+                <h2 class="text-2xl sm:text-3xl md:text-4xl font-noto-black text-center mb-8 md:mb-12 section-title">
+                    02. 製品紹介：四つの圧倒的セールスポイント
+                </h2>
+                <p class="text-center max-w-3xl mx-auto mb-8 md:mb-12 text-base sm:text-lg px-4">
+                    「衝動の豚ニンニク醤油」は、カップラーメンの限界に挑戦します。麺、スープ、具材、そして食べるという体験そのもの。その全てが、これまでの常識を覆します。下のカードをクリックして、その詳細をご確認ください。
+                </p>
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
+                    <div class="card-flip" style="perspective: 1000px;">
+                        <div class="card-inner">
+                            <div class="card-front bg-white rounded-lg shadow-xl flex flex-col justify-center items-center p-6 text-center">
+                                <div class="text-5xl sm:text-6xl mb-4">🍜</div>
+                                <h3 class="text-xl sm:text-2xl font-bold">【食感】</h3>
+                                <p class="font-noto-black text-lg sm:text-xl">超極太ワシワシ麺</p>
+                                <span class="mt-4 text-xs sm:text-sm text-gray-500">タップして詳細表示</span>
+                            </div>
+                            <div class="card-back bg-white rounded-lg shadow-xl flex flex-col justify-center items-center p-6 text-center">
+                                <h4 class="text-lg sm:text-xl font-bold mb-2">新開発！ワシワシ食感</h4>
+                                <p class="text-sm sm:text-base">独自の製法で、生麺のようなゴワゴワ・ワシワシとした食感を再現。湯戻り後も伸びにくく、濃厚スープに負けない存在感。麺量は大盛クラスの100g。</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card-flip" style="perspective: 1000px;">
+                        <div class="card-inner">
+                            <div class="card-front bg-white rounded-lg shadow-xl flex flex-col justify-center items-center p-6 text-center">
+                                <div class="text-5xl sm:text-6xl mb-4">🥣</div>
+                                <h3 class="text-xl sm:text-2xl font-bold">【スープ】</h3>
+                                <p class="font-noto-black text-lg sm:text-xl">濃厚乳化豚骨醤油</p>
+                                <span class="mt-4 text-xs sm:text-sm text-gray-500">タップして詳細表示</span>
+                            </div>
+                            <div class="card-back bg-white rounded-lg shadow-xl flex flex-col justify-center items-center p-6 text-center">
+                                <h4 class="text-lg sm:text-xl font-bold mb-2">店レベルの再現度</h4>
+                                <p class="text-sm sm:text-base">豚の旨味と背脂を極限まで溶かし込んだ、白濁した「ド乳化」スープ。醤油のキレと甘みが特徴で、中毒性の高い味わいを実現しました。</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card-flip" style="perspective: 1000px;">
+                        <div class="card-inner">
+                            <div class="card-front bg-white rounded-lg shadow-xl flex flex-col justify-center items-center p-6 text-center">
+                                <div class="text-5xl sm:text-6xl mb-4">🥩</div>
+                                <h3 class="text-xl sm:text-2xl font-bold">【具材】</h3>
+                                <p class="font-noto-black text-lg sm:text-xl">神豚風焼豚＆山盛り野菜</p>
+                                <span class="mt-4 text-xs sm:text-sm text-gray-500">タップして詳細表示</span>
+                            </div>
+                            <div class="card-back bg-white rounded-lg shadow-xl flex flex-col justify-center items-center p-6 text-center">
+                                <h4 class="text-lg sm:text-xl font-bold mb-2">史上最大級のインパクト</h4>
+                                <p class="text-sm sm:text-base">厚みのある大型チャーシューと、シャキシャキ食感を残したフリーズドライ製法のもやしとキャベツ。お湯を注ぐと驚くほど増量します。</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card-flip" style="perspective: 1000px;">
+                        <div class="card-inner">
+                            <div class="card-front bg-white rounded-lg shadow-xl flex flex-col justify-center items-center p-6 text-center">
+                                <div class="text-5xl sm:text-6xl mb-4">🧄</div>
+                                <h3 class="text-xl sm:text-2xl font-bold">【体験】</h3>
+                                <p class="font-noto-black text-lg sm:text-xl">追いニンニク＆追いアブラ</p>
+                                <span class="mt-4 text-xs sm:text-sm text-gray-500">タップして詳細表示</span>
+                            </div>
+                            <div class="card-back bg-white rounded-lg shadow-xl flex flex-col justify-center items-center p-6 text-center">
+                                <h4 class="text-lg sm:text-xl font-bold mb-2">自分好みにマシマシ！</h4>
+                                <p class="text-sm sm:text-base">食べる直前に入れることで、ニンニクの香りとアブラのコクが最高潮に。好みに合わせて「コール」する楽しさを提供し、自分だけの一杯を完成させます。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="strategy" class="py-12 sm:py-16 md:py-24">
+            <div class="container mx-auto px-4 sm:px-6">
+                <h2 class="text-2xl sm:text-3xl md:text-4xl font-noto-black text-center mb-8 md:mb-12 section-title">
+                    03. マーケティングと販売計画
+                </h2>
+                <p class="text-center max-w-3xl mx-auto mb-8 md:mb-12 text-base sm:text-lg px-4">
+                    製品の成功には、戦略的なマーケティングが不可欠です。発売前から話題を創出し、発売後にはインフルエンサーと消費者を巻き込んだキャンペーンを展開。店頭ではその存在感で消費者の視線を釘付けにします。
+                </p>
+                <div class="grid md:grid-cols-2 gap-8 md:gap-12 items-start">
+                    <div>
+                        <h3 class="text-xl sm:text-2xl font-bold mb-4 sm:mb-6">マーケティング戦略</h3>
+                        <div class="space-y-4">
+                            <div class="p-4 bg-white rounded-lg shadow-sm border-l-4 border-yellow-400">
+                                <h4 class="font-bold text-sm sm:text-base">🚀 発売前：ティザー広告</h4>
+                                <p class="text-xs sm:text-sm mt-1">SNSで「#衝動に備えろ」のハッシュタグと共に期待感を醸成。</p>
+                            </div>
+                            <div class="p-4 bg-white rounded-lg shadow-sm border-l-4 border-yellow-400">
+                                <h4 class="font-bold text-sm sm:text-base">🎉 発売後：ローンチキャンペーン</h4>
+                                <p class="text-xs sm:text-sm mt-1">大食い系YouTuberとのタイアップや、ユーザー参加型のSNSコンテストを実施。</p>
+                            </div>
+                            <div class="p-4 bg-white rounded-lg shadow-sm border-l-4 border-yellow-400">
+                                <h4 class="font-bold text-sm sm:text-base">🛒 店頭：プロモーション</h4>
+                                <p class="text-xs sm:text-sm mt-1">「警告！空腹時以外危険」などのキャッチーなPOPと、黒と黄色を基調としたインパクトのあるパッケージで注目を集める。</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="text-xl sm:text-2xl font-bold mb-4 sm:mb-6">販売目標</h3>
+                        <div class="bg-white p-4 sm:p-6 rounded-lg shadow-md">
+                            <div class="chart-container">
+                                <canvas id="salesChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-hero py-6 sm:py-8">
+        <div class="container mx-auto px-4 sm:px-6 text-center">
+            <p class="font-noto-black text-lg sm:text-xl md:text-2xl mb-2">
+                「衝動の豚ニンニク醤油」は、<br>単なるカップラーメンではありません。
+            </p>
+            <p class="text-sm sm:text-base md:text-lg">
+                市場に新たな衝撃を与える<span class="text-accent font-bold">「体験型エンターテインメント商品」</span>です。
+            </p>
+            <p class="mt-4 sm:mt-6 text-xs sm:text-sm opacity-70">&copy; 2025 株式会社GEMINIフーズ. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // ハンバーガーメニューの制御
+            const hamburger = document.getElementById('hamburger');
+            const mobileMenu = document.getElementById('mobileMenu');
+            
+            hamburger.addEventListener('click', function() {
+                mobileMenu.classList.toggle('active');
+            });
+            
+            // モバイルメニューのリンクをクリックしたらメニューを閉じる
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    mobileMenu.classList.remove('active');
+                });
+            });
+            
+            // スムーススクロール
+            const navLinks = document.querySelectorAll('a[href^="#"]');
+            navLinks.forEach(link => {
+                link.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    let target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+
+            // カードフリップ
+            const cards = document.querySelectorAll('.card-flip');
+            cards.forEach(card => {
+                card.addEventListener('click', () => {
+                    card.classList.toggle('is-flipped');
+                });
+            });
+
+            // グラフの描画
+            const ctx = document.getElementById('salesChart').getContext('2d');
+            const salesChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['初年度', '次年度'],
+                    datasets: [{
+                        label: '販売目標（食）',
+                        data: [3000000, 5000000],
+                        backgroundColor: [
+                            'rgba(255, 215, 0, 0.6)',
+                            'rgba(255, 215, 0, 0.9)'
+                        ],
+                        borderColor: [
+                            'rgba(255, 215, 0, 1)',
+                            'rgba(255, 215, 0, 1)'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                callback: function(value, index, values) {
+                                    if (value >= 1000000) {
+                                        return (value / 1000000) + 'M';
+                                    }
+                                    return value;
+                                }
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    let label = context.dataset.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    if (context.parsed.y !== null) {
+                                        label += new Intl.NumberFormat('ja-JP').format(context.parsed.y) + ' 食';
+                                    }
+                                    return label;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+
